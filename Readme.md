@@ -1,74 +1,17 @@
-# 🚀 LinkedIn Post Generator
+# LinkedIn Post Generator - Multi-Agent System
 
-An AI-powered LinkedIn post generator built with **LangGraph**.
+A recruiter-proof multi-agent system built with LangGraph that generates, critiques, and refines LinkedIn posts.
 
-The application generates LinkedIn posts, reviews them using a separate AI reviewer, and automatically improves rejected drafts through an iterative self-review loop.
+## Architecture
+- `app.py` - Streamlit UI
+- `workflow/graph.py` - LangGraph workflow (Generator -> Critic -> Reflector)
+- `workflow/nodes.py` - Agent nodes
+- `workflow/state.py` - Shared state
+- `tests/test_workflow.py` - Pytest tests for reflection loop + max revisions cap
 
-## ✨ Features
-
-* 🤖 AI-powered LinkedIn post generation
-* 🔄 Iterative self-review and improvement loop
-* 🧠 LangGraph state-based workflow
-* 🔀 Conditional routing based on review results
-* 🔍 Tavily web search for current information when needed
-* 👀 Separate AI reviewer for quality evaluation
-* 🔢 Maximum review-attempt control
-* 📥 Download generated posts as `.txt`
-* 🌐 Streamlit web interface
-
-## 🛠️ Tech Stack
-
-* Python
-* LangGraph
-* LangChain
-* Groq
-* Google Gemini
-* Tavily
-* Streamlit
-* python-dotenv
-
-## 🔄 How It Works
-
-```text
-User enters a topic
-        ↓
-     Writer
-        ↓
-  Web Search? ─── Yes ──→ Tavily
-        │                    │
-        └────── No ←─────────┘
-        ↓
-   Draft Generated
-        ↓
-     Reviewer
-        ↓
-   ┌────┴─────┐
-   │          │
-Approved    Rejected
-   │          │
-   ↓          ↓
-  END      Writer
-              │
-              ↓
-        Improved Draft
-              │
-              ↓
-           Reviewer
-```
-
-If the reviewer rejects a draft, the feedback is passed back to the writer so that the next draft can address the identified issues. The workflow stops when the post is approved or the maximum number of review attempts is reached.
-
-## 📁 Project Structure
-
-```text
-linkedin-post-generator/
-│
-├── .env.example
-├── .gitignore
-├── README.md
-├── requirements.txt
-│
-└── workflow/
-    ├── iterative_workflow.py
-    └── streamlit_app.py
-```
+## Run Locally
+```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
