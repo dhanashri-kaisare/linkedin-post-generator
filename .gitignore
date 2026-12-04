@@ -1,3 +1,5 @@
+pura copy-paste kar
+@"
 .env
 .venv/
 venv/
@@ -5,3 +7,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+.streamlit/
+.streamlit/secrets.toml
+"@ | Set-Content .gitignore

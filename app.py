@@ -1,14 +1,16 @@
 import os
 import streamlit as st
-from dotenv import load_dotenv
 from workflow.graph import build_graph
 
-load_dotenv()
+# Secrets safely load karo - local pe file na ho toh crash nahi hoga
+try:
+    secrets = st.secrets
+except Exception:
+    secrets = {}
 
-# Support Streamlit Cloud Secrets seamlessly
-for key in ("GROQ_API_KEY", "TAVILY_API_KEY"):
-    if key in st.secrets and not os.getenv(key):
-        os.environ[key] = st.secrets[key]
+for key in ["GROQ_API_KEY", "TAVILY_API_KEY"]:
+    if key in secrets and not os.getenv(key):
+        os.environ[key] = secrets[key]
 
 st.set_page_config(
     page_title="Self-Reviewing Technical Content Agent | LangGraph",

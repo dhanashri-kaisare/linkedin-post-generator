@@ -10,7 +10,7 @@ from workflow.schemas import AgentState, CritiqueResult, DraftIteration, SourceI
 
 load_dotenv()
 
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = "openai/gpt-oss-20b"
 
 
 def get_llm(model_name: str = DEFAULT_MODEL, temperature: float = 0.3) -> ChatGroq:
